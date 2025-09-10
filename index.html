@@ -1,0 +1,39 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vuetify@3.9.7/dist/vuetify.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css" />
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=roboto:400,500,700" />
+      </head>
+      
+    <body>
+        <div id="app"></div>
+
+        <script type="importmap">
+            {
+              "imports": {
+                "vue": "https://cdn.jsdelivr.net/npm/vue@3.4.15/dist/vue.esm-browser.js",
+                "vuetify": "https://cdn.jsdelivr.net/npm/vuetify@3.4.8/dist/vuetify.esm.js",
+                "vue-router": "https://cdn.jsdelivr.net/npm/vue-router@4.2.5/dist/vue-router.esm-browser.js",
+                "@vue/devtools-api": "https://cdn.jsdelivr.net/npm/@vue/devtools-api@6.5.1/lib/esm/index.js"
+              }
+            }
+        </script>
+            
+        <script type="module">
+            import { createApp } from "vue"
+            import { createVuetify } from "vuetify"
+            import router from "./router.js"
+            import App from "./app.js"
+
+            const vuetify = createVuetify({
+                theme: { defaultTheme: 'dark' }
+            })
+
+            const app = createApp(App)
+
+            app.use(vuetify)
+            app.use(router)
+            app.mount('#app')
+        </script>
+    </body>
+</html>
